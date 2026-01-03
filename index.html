@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victor – Life OS</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+section {
+  background: #fff;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+h1, h2 { margin-bottom: 10px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+th { background: #eee; }
+
+/* Color legend */
+.workout { background:#dbe9ff; }
+.forex { background:#e8ddff; }
+.study { background:#ffd6d6; }
+.coding { background:#e6dccf; }
+.onlinemoney { background:#fff2cc; }
+.entertainment { background:#eaffea; }
+.football { background:#d6f2ff; }
+
+.score {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  background: #ddd;
+  border-radius: 10px;
+  height: 18px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: #4caf50;
+  height: 100%;
+  width: 0%;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Victor – Life OS (Execution Dashboard)</h1>
+
+<section>
+<h2>📅 Daily Routine</h2>
+<table id="routine">
+<tr><th>Time</th><th>Activity</th><th>Pillar</th><th>Done</th></tr>
+
+<tr class="workout"><td>04:35–05:15</td><td>Morning Workout</td><td>Physical</td><td><input type="checkbox"></td></tr>
+<tr class="forex"><td>05:30–06:30</td><td>Forex Practice</td><td>Financial</td><td><input type="checkbox"></td></tr>
+<tr class="study"><td>08:00–16:00</td><td>Classes / Academic Focus</td><td>Academic</td><td><input type="checkbox"></td></tr>
+<tr class="coding"><td>16:00–17:30</td><td>Coding / Skill Building</td><td>Career</td><td><input type="checkbox"></td></tr>
+<tr class="football"><td>17:30–18:30</td><td>Football / Cardio</td><td>Physical</td><td><input type="checkbox"></td></tr>
+<tr class="onlinemoney"><td>19:30–20:30</td><td>Online Income</td><td>Financial</td><td><input type="checkbox"></td></tr>
+<tr class="entertainment"><td>20:30–21:00</td><td>Entertainment / Relax</td><td>Emotional</td><td><input type="checkbox"></td></tr>
+<tr class="study"><td>21:00–21:30</td><td>Light Study / Review</td><td>Academic</td><td><input type="checkbox"></td></tr>
+</table>
+
+<div class="score">Daily Score: <span id="dailyScore">0%</span></div>
+</section>
+
+<section>
+<h2>🚭 Weed-Free Streak</h2>
+<button onclick="addStreak()">I stayed weed-free today</button>
+<div class="score">Current Streak: <span id="streak">0</span> days</div>
+</section>
+
+<section>
+<h2>📊 Weekly Progress</h2>
+<div class="progress-bar">
+  <div class="progress-fill" id="weeklyFill"></div>
+</div>
+</section>
+
+<section>
+<h2>📆 Monthly Reset</h2>
+<button onclick="monthlyReset()">Reset for New Month</button>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const routine = document.getElementById("routine");
+const scoreEl = document.getElementById("dailyScore");
+const weeklyFill = document.getElementById("weeklyFill");
+
+routine.addEventListener("change", () => {
+  const checks = routine.querySelectorAll("input[type=checkbox]");
+  const total = checks.length;
+  const done = [...checks].filter(c => c.checked).length;
+  const percent = Math.round((done / total) * 100);
+  scoreEl.textContent = percent + "%";
+  weeklyFill.style.width = percent + "%";
+});
+
+// Streak logic
+let streak = localStorage.getItem("weedStreak") || 0;
+document.getElementById("streak").textContent = streak;
+
+function addStreak() {
+  streak++;
+  localStorage.setItem("weedStreak", streak);
+  document.getElementById("streak").textContent = streak;
+}
+
+// Monthly reset
+function monthlyReset() {
+  if (!confirm("Reset everything for new month?")) return;
+  routine.querySelectorAll("input[type=checkbox]").forEach(c => c.checked = false);
+  localStorage.setItem("weedStreak", 0);
+  streak = 0;
+  document.getElementById("streak").textContent = 0;
+  scoreEl.textContent = "0%";
+  weeklyFill.style.width = "0%";
+}
+</script>
+
+</body>
+</html>
+ 
